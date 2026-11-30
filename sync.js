@@ -4,6 +4,7 @@ document.querySelectorAll(".sync").forEach((panel) => {
   const canvas = panel.querySelector("canvas");
   const clock = panel.querySelector(".clock");
   const trace = traces[key];
+  if (!video || !trace || !canvas) return;
   const context = canvas.getContext("2d");
   const duration = trace.extent / 30;
   let pending = 0;
@@ -20,9 +21,9 @@ document.querySelectorAll(".sync").forEach((panel) => {
     context.fillRect(0, 0, width, height);
     const x = (frame) => 34 + frame / trace.extent * (width - 48);
     const y = (value) => height - 25 - value / 100 * (height - 57);
-    context.font = "12px system-ui";
+    context.font = "14px system-ui";
     context.fillStyle = "#203e4b";
-    context.fillText("gripper.pos (점)", 8, 15);
+    context.fillText("그리퍼 실측 위치 (점)", 8, 15);
     [0, 25, 50, 75, 100].forEach((value) => {
       context.strokeStyle = "#cad8dd";
       context.beginPath();
@@ -87,4 +88,5 @@ document.querySelectorAll(".sync").forEach((panel) => {
     });
   });
 });
+
 
